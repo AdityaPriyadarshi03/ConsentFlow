@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ConsentFlow Monitor</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <img src="shield.png" class="logo" alt="" />
+        <div class="title">
+          <div class="name">ConsentFlow Monitor</div>
+          <div class="sub">Global status across all tabs</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <div class="label">Extension</div>
+          <div class="value" id="extStatus">ON</div>
+        </div>
+        <div class="row">
+          <div class="label">Active permissions</div>
+          <div class="value" id="activeCount">0</div>
+        </div>
+        <div class="row">
+          <div class="label">Active sites</div>
+          <div class="value" id="activeSites">0</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnRefresh" class="btn">Refresh</button>
+        <button id="btnReinject" class="btn primary">Fix After Enable</button>
+      </div>
+
+      <div class="hint">
+        If you disabled and re-enabled the extension, Chrome requires re-injection into already-open tabs.
+      </div>
+
+      <div class="list" id="siteList"></div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

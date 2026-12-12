@@ -1,0 +1,23 @@
+{
+  "name": "consentflow-server",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js",
+    "migrate:init": "migrate-mongo init",
+    "migrate:up": "migrate-mongo up",
+    "migrate:down": "migrate-mongo down",
+    "migrate:status": "migrate-mongo status"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.3",
+    "mongodb": "^6.3.0"
+  },
+  "devDependencies": {
+    "migrate-mongo": "^11.0.0"
+  }
+}

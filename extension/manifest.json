@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "ConsentFlow Privacy Monitor",
+  "version": "0.1.0",
+  "description": "Monitors camera/microphone/location usage across all websites and syncs to ConsentFlow dashboard.",
+  "icons": {
+    "16": "shield.png",
+    "32": "shield.png",
+    "48": "shield.png",
+    "128": "shield.png"
+  },
+  "permissions": ["tabs", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentScript.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js", "systemMonitor.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_title": "ConsentFlow Privacy Monitor",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "shield.png",
+      "32": "shield.png",
+      "48": "shield.png",
+      "128": "shield.png"
+    }
+  }
+}
